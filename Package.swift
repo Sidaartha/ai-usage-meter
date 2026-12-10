@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "AIUsageMeter",
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "AIUsageCore", targets: ["AIUsageCore"]),
     ],
