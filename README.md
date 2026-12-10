@@ -4,6 +4,14 @@ A Mac menu-bar helper that reads your AI usage limits, plus an iPhone app with a
 
 More detail lives in [docs/DETAILS.md](docs/DETAILS.md).
 
+## What it looks like
+
+<p>
+  <img src="docs/images/desk-mode.png" alt="iPhone Desk mode" width="360">
+  <img src="docs/images/standby-widget.png" alt="Small widget in StandBy" width="240">
+  <img src="docs/images/mac-menu.png" alt="Mac menu-bar panel" width="200">
+</p>
+
 ## Setup
 
 1. **Xcode and Apple ID.** Install Xcode from the App Store, open it once, then add your Apple ID under Xcode > Settings > Accounts. Your free Personal Team is enough. It is already pinned in `project.yml`.
