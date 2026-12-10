@@ -86,9 +86,15 @@ struct ProviderListView: View {
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(palette.ink)
                 Spacer()
-                Text(row.percent.map { "\($0)%" } ?? row.right)
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(row.percent.map { model.settings.thresholds.level(for: $0) == .normal ? palette.ink : color } ?? palette.ink)
+                if let percent = row.percent {
+                    Text("\(percent)%")
+                        .font(.system(size: 18, weight: .bold, design: .rounded))
+                        .foregroundStyle(model.settings.thresholds.level(for: percent) == .normal ? palette.ink : color)
+                } else if row.error == nil {
+                    Text(row.right)
+                        .font(.system(size: 18, weight: .bold, design: .rounded))
+                        .foregroundStyle(palette.ink)
+                }
             }
             if let percent = row.percent {
                 UsageBar(percent: percent, color: color, track: palette.track)
