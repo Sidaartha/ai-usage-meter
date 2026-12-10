@@ -1,0 +1,122 @@
+name: AIUsageMeter
+options:
+  bundleIdPrefix: com.aiusage
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_STRICT_CONCURRENCY: minimal
+packages:
+  AIUsageCore:
+    path: .
+targets:
+  AIUsageMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: Apps/Mac
+    dependencies:
+      - package: AIUsageCore
+        product: AIUsageCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiusage.meter.mac
+        PRODUCT_NAME: AI Usage Meter
+        PRODUCT_MODULE_NAME: AIUsageMac
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+    info:
+      properties:
+        LSUIElement: true
+        NSLocalNetworkUsageDescription: "Lets your iPhone find this Mac on Wi-Fi."
+        NSBonjourServices:
+          - _aiusage._tcp
+        ITSAppUsesNonExemptEncryption: false
+  AIUsageiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Apps/iOS
+      - path: Apps/Shared
+    dependencies:
+      - package: AIUsageCore
+        product: AIUsageCore
+      - target: AIUsageWidget
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiusage.meter
+        PRODUCT_NAME: AI Usage
+        PRODUCT_MODULE_NAME: AIUsageiOS
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Apps/iOS/iOS.entitlements
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    info:
+      properties:
+        CFBundleDisplayName: AI Usage
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: "Finds your Mac on this Wi-Fi and reads its usage numbers."
+        NSBonjourServices:
+          - _aiusage._tcp
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aiusage.meter
+            CFBundleURLSchemes:
+              - aiusage
+        ITSAppUsesNonExemptEncryption: false
+  AIUsageWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Apps/Widget
+      - path: Apps/Shared
+    dependencies:
+      - package: AIUsageCore
+        product: AIUsageCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aiusage.meter.widget
+        PRODUCT_NAME: AI Usage Widget
+        PRODUCT_MODULE_NAME: AIUsageWidget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Apps/Widget/Widget.entitlements
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        SKIP_INSTALL: YES
+    info:
+      properties:
+        CFBundleDisplayName: AI Usage
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+schemes:
+  AIUsageMac:
+    build:
+      targets:
+        AIUsageMac: all
+    run:
+      config: Debug
+  AIUsageiOS:
+    build:
+      targets:
+        AIUsageiOS: all
+    run:
+      config: Debug
