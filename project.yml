@@ -36,6 +36,7 @@ targets:
         ENABLE_HARDENED_RUNTIME: NO
         MACOSX_DEPLOYMENT_TARGET: "14.0"
     info:
+      path: Generated/Mac-Info.plist
       properties:
         LSUIElement: true
         NSLocalNetworkUsageDescription: "Lets your iPhone find this Mac on Wi-Fi."
@@ -64,6 +65,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Apps/iOS/iOS.entitlements
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     info:
+      path: Generated/iOS-Info.plist
       properties:
         CFBundleDisplayName: AI Usage
         UILaunchScreen: {}
@@ -101,6 +103,7 @@ targets:
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
         SKIP_INSTALL: YES
     info:
+      path: Generated/Widget-Info.plist
       properties:
         CFBundleDisplayName: AI Usage
         NSExtension:
