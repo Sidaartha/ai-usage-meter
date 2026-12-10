@@ -245,7 +245,10 @@ final class ProviderTests: XCTestCase {
         let tail = try reader.tail(path: file.path, maxBytes: 20)
         XCTAssertTrue(String(data: tail, encoding: .utf8)!.contains("ok"))
         let listed = try reader.listFiles(directory: root.path, pathExtension: "jsonl")
-        XCTAssertEqual(listed.map(\.path), [file.path])
+        XCTAssertEqual(
+            listed.map { URL(fileURLWithPath: $0.path).resolvingSymlinksInPath().path },
+            [file.resolvingSymlinksInPath().path]
+        )
         XCTAssertThrowsError(try reader.read(path: root.appendingPathComponent("missing").path))
     }
 }

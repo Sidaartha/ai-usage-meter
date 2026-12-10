@@ -15,7 +15,7 @@ struct DeskScreen: View {
         let layout = snapshot.map { DeskLayout.items(from: $0, now: now) }
         let headline = DeskHeadline.text(
             levels: snapshot?.gaugeLevels(thresholds: settings.thresholds) ?? [],
-            hasError: snapshot?.hasProviderError ?? snapshot == nil
+            hasError: snapshot?.hasProviderError ?? (snapshot == nil)
         )
         ZStack {
             LinearGradient(colors: [palette.cardA, palette.cardB], startPoint: .topLeading, endPoint: .bottomTrailing)
