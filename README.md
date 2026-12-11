@@ -6,11 +6,24 @@ More detail lives in [docs/DETAILS.md](docs/DETAILS.md).
 
 ## What it looks like
 
-<p>
-  <img src="docs/images/desk-mode.png" alt="iPhone Desk mode" width="360">
-  <img src="docs/images/standby-widget.png" alt="Small widget in StandBy" width="240">
-  <img src="docs/images/mac-menu.png" alt="Mac menu-bar panel" width="200">
-</p>
+<table>
+  <tr>
+    <td align="center" width="60%">
+      <img src="docs/images/desk-mode.png" alt="iPhone Desk mode" width="480"><br>
+      <sub><b>iPhone Desk mode</b></sub>
+    </td>
+    <td align="center" rowspan="2" width="40%">
+      <img src="docs/images/mac-menu.png" alt="Mac menu-bar panel" width="300"><br>
+      <sub><b>Mac menu-bar helper</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/images/standby-widget.png" alt="Small widget in StandBy" width="480"><br>
+      <sub><b>StandBy widget</b></sub>
+    </td>
+  </tr>
+</table>
 
 ## Setup
 
