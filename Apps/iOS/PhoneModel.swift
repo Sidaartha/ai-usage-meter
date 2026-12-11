@@ -81,7 +81,7 @@ final class PhoneModel: ObservableObject {
             if settings.notifyNearLimit {
                 LimitNotifications.deliver(watch.events, snapshot: fresh, now: now)
             }
-            WidgetCenter.shared.reloadTimelines(ofKind: "AIUsage")
+            WidgetCenter.shared.reloadAllTimelines()
         } catch {
             online = false
             if snapshot == nil {
